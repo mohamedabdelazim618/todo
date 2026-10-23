@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TASKR</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0e0e0e;
+            --surface: #161616;
+            --card: #1c1c1c;
+            --border: #2a2a2a;
+            --accent: #e8c547;
+            --accent-dim: rgba(232, 197, 71, 0.12);
+            --text: #f0ece0;
+            --muted: #6b6860;
+            --danger: #e05c5c;
+            --green: #5cba8e;
+            --overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 48px 20px 80px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.6;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(232, 197, 71, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Top bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .settings-icon-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s, color 0.2s;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .settings-icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .stats {
+            display: flex;
+            gap: 28px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .stat-value.accent {
+            color: var(--accent);
+        }
+
+        .stat-value.green {
+            color: var(--green);
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .input-wrap {
+            flex: 1;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            padding: 14px 16px;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--muted);
+        }
+
+        select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            padding: 14px 12px;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            border-color: var(--accent);
+        }
+
+        .add-btn {
+            background: var(--accent);
+            color: #0e0e0e;
+            border: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            padding: 14px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.15s, transform 0.15s;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .add-btn:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+        }
+
+        .add-btn:active {
+            transform: translateY(0);
+        }
+
+        .filters {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #0e0e0e;
+            font-weight: 500;
+        }
+
+        #task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .task-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            transition: border-color 0.2s, transform 0.2s;
+            animation: slideIn 0.25s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            border-radius: 8px 0 0 8px;
+        }
+
+        [dir="rtl"] .task-item::before {
+            left: auto;
+            right: 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .task-item:hover {
+            border-color: #3a3a3a;
+        }
+
+        .task-item[data-priority="high"]::before {
+            background: var(--danger);
+        }
+
+        .task-item[data-priority="medium"]::before {
+            background: var(--accent);
+        }
+
+        .task-item[data-priority="low"]::before {
+            background: var(--green);
+        }
+
+        .task-item.done {
+            opacity: 0.45;
+        }
+
+        .task-item.done .task-text {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .check-btn {
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid var(--border);
+            border-radius: 50%;
+            cursor: pointer;
+            background: transparent;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .check-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .check-btn.checked {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .check-btn.checked::after {
+            content: '';
+            width: 5px;
+            height: 9px;
+            border: 2px solid #0e0e0e;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translateY(-1px);
+            display: block;
+        }
+
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-text {
+            font-size: 13px;
+            color: var(--text);
+            word-break: break-word;
+            transition: color 0.2s;
+        }
+
+        .task-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .priority-badge {
+            font-size: 9px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 100px;
+            font-weight: 500;
+        }
+
+        .priority-badge.high {
+            background: rgba(224, 92, 92, 0.15);
+            color: var(--danger);
+        }
+
+        .priority-badge.medium {
+            background: rgba(232, 197, 71, 0.12);
+            color: var(--accent);
+        }
+
+        .priority-badge.low {
+            background: rgba(92, 186, 142, 0.12);
+            color: var(--green);
+        }
+
+        .task-date {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .del-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 4px;
+            line-height: 1;
+            transition: color 0.15s, background 0.15s;
+            flex-shrink: 0;
+        }
+
+        .del-btn:hover {
+            color: var(--danger);
+            background: rgba(224, 92, 92, 0.1);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            opacity: 0.4;
+        }
+
+        .empty p {
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .footer-actions {
+            margin-top: 24px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .clear-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 6px 0;
+            text-decoration: underline;
+            text-decoration-color: transparent;
+            transition: color 0.15s, text-decoration-color 0.15s;
+        }
+
+        .clear-btn:hover {
+            color: var(--danger);
+            text-decoration-color: var(--danger);
+        }
+
+        .task-item.removing {
+            animation: fadeOut 0.22s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(16px);
+                height: 0;
+                padding: 0;
+                margin: 0;
+                border-width: 0;
+            }
+        }
+
+        /* ── SETTINGS MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--overlay);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 500px;
+            padding: 32px;
+            transform: translateY(16px);
+            transition: transform 0.25s;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--text);
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+            background: rgba(224, 92, 92, 0.1);
+        }
+
+        .setting-section {
+            margin-bottom: 28px;
+        }
+
+        .setting-label {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+        }
+
+        .lang-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .lang-btn .flag {
+            font-size: 16px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .lang-name {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            overflow: hidden;
+        }
+
+        .lang-native {
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lang-en {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .lang-btn.active .lang-en {
+            color: var(--accent);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <header>
+                <div class="logo">Taskr</div>
+                <h1 id="h1-headline">Do What<br>Matters.</h1>
+                <p class="tagline" id="tagline-text">Focus · Prioritize · Execute</p>
+            </header>
+            <button class="settings-icon-btn" onclick="openSettings()" title="Settings">⚙</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value accent" id="stat-total">0</span>
+                <span class="stat-label" id="lbl-total">Total</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="stat-open">0</span>
+                <span class="stat-label" id="lbl-open">Open</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value green" id="stat-done">0</span>
+                <span class="stat-label" id="lbl-done">Done</span>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-wrap">
+                <input type="text" id="task-input" placeholder="Add a new task..." />
+            </div>
+            <select id="priority-select">
+                <option value="medium" id="opt-med">Med</option>
+                <option value="high" id="opt-high">High</option>
+                <option value="low" id="opt-low">Low</option>
+            </select>
+            <button class="add-btn" id="btn-add" onclick="addTask()">+ Add</button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)" id="f-all">All</button>
+            <button class="filter-btn" data-filter="open" onclick="setFilter('open',this)" id="f-open">Open</button>
+            <button class="filter-btn" data-filter="done" onclick="setFilter('done',this)" id="f-done">Done</button>
+            <button class="filter-btn" data-filter="high" onclick="setFilter('high',this)" id="f-high">🔴 High</button>
+            <button class="filter-btn" data-filter="medium" onclick="setFilter('medium',this)" id="f-medium">🟡
+                Medium</button>
+            <button class="filter-btn" data-filter="low" onclick="setFilter('low',this)" id="f-low">🟢 Low</button>
+        </div>
+
+        <div id="task-list"></div>
+
+        <div class="footer-actions">
+            <button class="clear-btn" id="btn-clear" onclick="clearDone()">Clear completed</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-overlay" onclick="handleOverlayClick(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title" id="settings-title">Settings</span>
+                <button class="modal-close" onclick="closeSettings()">✕</button>
+            </div>
+            <div class="setting-section">
+                <span class="setting-label" id="lbl-lang-section">Language</span>
+                <div class="lang-grid" id="lang-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ── LANGUAGE DATA ─────────────────────────────────────────────────────────────
+        const LANGS = [
+            { code: 'en', flag: '🇬🇧', native: 'English', en: 'English', dir: 'ltr' },
+            { code: 'ar', flag: '🇸🇦', native: 'العربية', en: 'Arabic', dir: 'rtl' },
+            { code: 'fr', flag: '🇫🇷', native: 'Français', en: 'French', dir: 'ltr' },
+            { code: 'es', flag: '🇪🇸', native: 'Español', en: 'Spanish', dir: 'ltr' },
+            { code: 'de', flag: '🇩🇪', native: 'Deutsch', en: 'German', dir: 'ltr' },
+            { code: 'it', flag: '🇮🇹', native: 'Italiano', en: 'Italian', dir: 'ltr' },
+            { code: 'pt', flag: '🇵🇹', native: 'Português', en: 'Portuguese', dir: 'ltr' },
+            { code: 'nl', flag: '🇳🇱', native: 'Nederlands', en: 'Dutch', dir: 'ltr' },
+            { code: 'pl', flag: '🇵🇱', native: 'Polski', en: 'Polish', dir: 'ltr' },
+            { code: 'ru', flag: '🇷🇺', native: 'Русский', en: 'Russian', dir: 'ltr' },
+            { code: 'uk', flag: '🇺🇦', native: 'Українська', en: 'Ukrainian', dir: 'ltr' },
+            { code: 'sv', flag: '🇸🇪', native: 'Svenska', en: 'Swedish', dir: 'ltr' },
+            { code: 'no', flag: '🇳🇴', native: 'Norsk', en: 'Norwegian', dir: 'ltr' },
+            { code: 'da', flag: '🇩🇰', native: 'Dansk', en: 'Danish', dir: 'ltr' },
+            { code: 'fi', flag: '🇫🇮', native: 'Suomi', en: 'Finnish', dir: 'ltr' },
+            { code: 'el', flag: '🇬🇷', native: 'Ελληνικά', en: 'Greek', dir: 'ltr' },
+            { code: 'tr', flag: '🇹🇷', native: 'Türkçe', en: 'Turkish', dir: 'ltr' },
+            { code: 'cs', flag: '🇨🇿', native: 'Čeština', en: 'Czech', dir: 'ltr' },
+            { code: 'ro', flag: '🇷🇴', native: 'Română', en: 'Romanian', dir: 'ltr' },
+            { code: 'hu', flag: '🇭🇺', native: 'Magyar', en: 'Hungarian', dir: 'ltr' },
+            { code: 'bg', flag: '🇧🇬', native: 'Български', en: 'Bulgarian', dir: 'ltr' },
+            { code: 'hr', flag: '🇭🇷', native: 'Hrvatski', en: 'Croatian', dir: 'ltr' },
+            { code: 'sk', flag: '🇸🇰', native: 'Slovenčina', en: 'Slovak', dir: 'ltr' },
+            { code: 'lt', flag: '🇱🇹', native: 'Lietuvių', en: 'Lithuanian', dir: 'ltr' },
+            { code: 'lv', flag: '🇱🇻', native: 'Latviešu', en: 'Latvian', dir: 'ltr' },
+            { code: 'et', flag: '🇪🇪', native: 'Eesti', en: 'Estonian', dir: 'ltr' },
+        ];
+
+        // ── TRANSLATIONS ──────────────────────────────────────────────────────────────
+        const T = {
+            en: { headline: 'Do What\nMatters.', tagline: 'Focus · Prioritize · Execute', total: 'Total', open: 'Open', done: 'Done', placeholder: 'Add a new task...', med: 'Med', high: 'High', low: 'Low', add: '+ Add', fAll: 'All', fOpen: 'Open', fDone: 'Done', fHigh: '🔴 High', fMedium: '🟡 Medium', fLow: '🟢 Low', clear: 'Clear completed', settings: 'Settings', langSection: 'Language', emptyAll: 'No tasks yet — add one above', emptyOther: 'Nothing here', pHigh: 'high', pMed: 'medium', pLow: 'low' },
+            ar: { headline: 'أنجز ما\nيهمّك.', tagline: 'ركّز · رتّب · نفّذ', total: 'الكل', open: 'قيد التنفيذ', done: 'منجزة', placeholder: 'أضف مهمة جديدة...', med: 'متوسط', high: 'عالية', low: 'منخفضة', add: '+ أضف', fAll: 'الكل', fOpen: 'قيد التنفيذ', fDone: 'منجزة', fHigh: '🔴 عالية', fMedium: '🟡 متوسطة', fLow: '🟢 منخفضة', clear: 'مسح المنجزة', settings: 'الإعدادات', langSection: 'اللغة', emptyAll: 'لا توجد مهام — أضف مهمة أعلاه', emptyOther: 'لا شيء هنا', pHigh: 'عالية', pMed: 'متوسطة', pLow: 'منخفضة' },
+            fr: { headline: 'Faites ce qui\ncompte.', tagline: 'Focus · Prioriser · Exécuter', total: 'Total', open: 'En cours', done: 'Terminé', placeholder: 'Ajouter une tâche...', med: 'Moy', high: 'Haute', low: 'Basse', add: '+ Ajouter', fAll: 'Tout', fOpen: 'En cours', fDone: 'Terminé', fHigh: '🔴 Haute', fMedium: '🟡 Moyenne', fLow: '🟢 Basse', clear: 'Supprimer terminées', settings: 'Paramètres', langSection: 'Langue', emptyAll: 'Aucune tâche — ajoutez-en une', emptyOther: 'Rien ici', pHigh: 'haute', pMed: 'moyenne', pLow: 'basse' },
+            es: { headline: 'Haz lo que\nimporta.', tagline: 'Enfoca · Prioriza · Ejecuta', total: 'Total', open: 'Pendiente', done: 'Hecho', placeholder: 'Añadir una tarea...', med: 'Med', high: 'Alta', low: 'Baja', add: '+ Añadir', fAll: 'Todo', fOpen: 'Pendiente', fDone: 'Hecho', fHigh: '🔴 Alta', fMedium: '🟡 Media', fLow: '🟢 Baja', clear: 'Limpiar completadas', settings: 'Ajustes', langSection: 'Idioma', emptyAll: 'Sin tareas — añade una', emptyOther: 'Nada aquí', pHigh: 'alta', pMed: 'media', pLow: 'baja' },
+            de: { headline: 'Tu was\nwichtig ist.', tagline: 'Fokus · Priorisieren · Ausführen', total: 'Gesamt', open: 'Offen', done: 'Erledigt', placeholder: 'Neue Aufgabe hinzufügen...', med: 'Mittel', high: 'Hoch', low: 'Niedrig', add: '+ Hinzu', fAll: 'Alle', fOpen: 'Offen', fDone: 'Erledigt', fHigh: '🔴 Hoch', fMedium: '🟡 Mittel', fLow: '🟢 Niedrig', clear: 'Erledigte löschen', settings: 'Einstellungen', langSection: 'Sprache', emptyAll: 'Keine Aufgaben — füge eine hinzu', emptyOther: 'Nichts hier', pHigh: 'hoch', pMed: 'mittel', pLow: 'niedrig' },
+            it: { headline: 'Fai ciò che\nconta.', tagline: 'Focus · Priorità · Esecuzione', total: 'Totale', open: 'Aperte', done: 'Fatto', placeholder: "Aggiungi un'attività...", med: 'Med', high: 'Alta', low: 'Bassa', add: '+ Aggiungi', fAll: 'Tutte', fOpen: 'Aperte', fDone: 'Fatto', fHigh: '🔴 Alta', fMedium: '🟡 Media', fLow: '🟢 Bassa', clear: 'Cancella completate', settings: 'Impostazioni', langSection: 'Lingua', emptyAll: 'Nessuna attività — aggiungine una', emptyOther: 'Niente qui', pHigh: 'alta', pMed: 'media', pLow: 'bassa' },
+            pt: { headline: 'Faça o que\nimporta.', tagline: 'Foco · Priorizar · Executar', total: 'Total', open: 'Aberta', done: 'Feito', placeholder: 'Adicionar uma tarefa...', med: 'Méd', high: 'Alta', low: 'Baixa', add: '+ Adicionar', fAll: 'Todas', fOpen: 'Abertas', fDone: 'Feitas', fHigh: '🔴 Alta', fMedium: '🟡 Média', fLow: '🟢 Baixa', clear: 'Limpar concluídas', settings: 'Definições', langSection: 'Idioma', emptyAll: 'Sem tarefas — adicione uma', emptyOther: 'Nada aqui', pHigh: 'alta', pMed: 'média', pLow: 'baixa' },
+            nl: { headline: 'Doe wat\nertoe doet.', tagline: 'Focus · Prioriteren · Uitvoeren', total: 'Totaal', open: 'Open', done: 'Klaar', placeholder: 'Taak toevoegen...', med: 'Mid', high: 'Hoog', low: 'Laag', add: '+ Toevoegen', fAll: 'Alle', fOpen: 'Open', fDone: 'Klaar', fHigh: '🔴 Hoog', fMedium: '🟡 Midden', fLow: '🟢 Laag', clear: 'Voltooide wissen', settings: 'Instellingen', langSection: 'Taal', emptyAll: 'Geen taken — voeg er een toe', emptyOther: 'Niets hier', pHigh: 'hoog', pMed: 'midden', pLow: 'laag' },
+            pl: { headline: 'Rób to, co\nważne.', tagline: 'Skupienie · Priorytety · Działanie', total: 'Łącznie', open: 'Otwarte', done: 'Zrobione', placeholder: 'Dodaj nowe zadanie...', med: 'Śred', high: 'Wysoki', low: 'Niski', add: '+ Dodaj', fAll: 'Wszystkie', fOpen: 'Otwarte', fDone: 'Zrobione', fHigh: '🔴 Wysoki', fMedium: '🟡 Średni', fLow: '🟢 Niski', clear: 'Usuń zakończone', settings: 'Ustawienia', langSection: 'Język', emptyAll: 'Brak zadań — dodaj jedno', emptyOther: 'Nic tutaj', pHigh: 'wysoki', pMed: 'średni', pLow: 'niski' },
+            ru: { headline: 'Делай то, что\nважно.', tagline: 'Фокус · Приоритет · Действие', total: 'Всего', open: 'Открытые', done: 'Готово', placeholder: 'Добавить задачу...', med: 'Сред', high: 'Высокий', low: 'Низкий', add: '+ Добавить', fAll: 'Все', fOpen: 'Открытые', fDone: 'Готово', fHigh: '🔴 Высокий', fMedium: '🟡 Средний', fLow: '🟢 Низкий', clear: 'Очистить готовые', settings: 'Настройки', langSection: 'Язык', emptyAll: 'Нет задач — добавьте одну', emptyOther: 'Здесь пусто', pHigh: 'высокий', pMed: 'средний', pLow: 'низкий' },
+            uk: { headline: 'Роби те, що\nважливо.', tagline: 'Фокус · Пріоритет · Дія', total: 'Всього', open: 'Відкриті', done: 'Готово', placeholder: 'Додати завдання...', med: 'Сер', high: 'Високий', low: 'Низький', add: '+ Додати', fAll: 'Всі', fOpen: 'Відкриті', fDone: 'Готово', fHigh: '🔴 Високий', fMedium: '🟡 Середній', fLow: '🟢 Низький', clear: 'Очистити виконані', settings: 'Налаштування', langSection: 'Мова', emptyAll: 'Немає завдань — додайте одне', emptyOther: 'Тут порожньо', pHigh: 'високий', pMed: 'середній', pLow: 'низький' },
+            sv: { headline: 'Gör det som\nspelar roll.', tagline: 'Fokus · Prioritera · Utföra', total: 'Totalt', open: 'Öppna', done: 'Klart', placeholder: 'Lägg till uppgift...', med: 'Med', high: 'Hög', low: 'Låg', add: '+ Lägg till', fAll: 'Alla', fOpen: 'Öppna', fDone: 'Klara', fHigh: '🔴 Hög', fMedium: '🟡 Medium', fLow: '🟢 Låg', clear: 'Rensa avklarade', settings: 'Inställningar', langSection: 'Språk', emptyAll: 'Inga uppgifter — lägg till en', emptyOther: 'Ingenting här', pHigh: 'hög', pMed: 'medium', pLow: 'låg' },
+            no: { headline: 'Gjør det som\nbetyr noe.', tagline: 'Fokus · Prioriter · Utfør', total: 'Totalt', open: 'Åpne', done: 'Ferdig', placeholder: 'Legg til oppgave...', med: 'Mid', high: 'Høy', low: 'Lav', add: '+ Legg til', fAll: 'Alle', fOpen: 'Åpne', fDone: 'Ferdige', fHigh: '🔴 Høy', fMedium: '🟡 Middels', fLow: '🟢 Lav', clear: 'Fjern fullførte', settings: 'Innstillinger', langSection: 'Språk', emptyAll: 'Ingen oppgaver — legg til en', emptyOther: 'Ingenting her', pHigh: 'høy', pMed: 'middels', pLow: 'lav' },
+            da: { headline: 'Gør det der\nbetyder noget.', tagline: 'Fokus · Prioriter · Udfør', total: 'I alt', open: 'Åbne', done: 'Færdig', placeholder: 'Tilføj opgave...', med: 'Mid', high: 'Høj', low: 'Lav', add: '+ Tilføj', fAll: 'Alle', fOpen: 'Åbne', fDone: 'Færdige', fHigh: '🔴 Høj', fMedium: '🟡 Middel', fLow: '🟢 Lav', clear: 'Ryd fuldførte', settings: 'Indstillinger', langSection: 'Sprog', emptyAll: 'Ingen opgaver — tilføj en', emptyOther: 'Intet her', pHigh: 'høj', pMed: 'middel', pLow: 'lav' },
+            fi: { headline: 'Tee se mikä\nmerkitsee.', tagline: 'Fokus · Priorisoida · Toteuttaa', total: 'Yhteensä', open: 'Avoimet', done: 'Tehty', placeholder: 'Lisää tehtävä...', med: 'Keski', high: 'Korkea', low: 'Matala', add: '+ Lisää', fAll: 'Kaikki', fOpen: 'Avoimet', fDone: 'Tehdyt', fHigh: '🔴 Korkea', fMedium: '🟡 Keski', fLow: '🟢 Matala', clear: 'Tyhjennä tehdyt', settings: 'Asetukset', langSection: 'Kieli', emptyAll: 'Ei tehtäviä — lisää yksi', emptyOther: 'Ei mitään täällä', pHigh: 'korkea', pMed: 'keski', pLow: 'matala' },
+            el: { headline: 'Κάνε αυτό που\nμετράει.', tagline: 'Εστίαση · Προτεραιότητα · Εκτέλεση', total: 'Σύνολο', open: 'Ανοιχτά', done: 'Ολοκλ.', placeholder: 'Προσθήκη εργασίας...', med: 'Μεσ', high: 'Υψηλή', low: 'Χαμηλή', add: '+ Προσθήκη', fAll: 'Όλα', fOpen: 'Ανοιχτά', fDone: 'Ολοκλ.', fHigh: '🔴 Υψηλή', fMedium: '🟡 Μεσαία', fLow: '🟢 Χαμηλή', clear: 'Διαγραφή ολοκληρωμένων', settings: 'Ρυθμίσεις', langSection: 'Γλώσσα', emptyAll: 'Δεν υπάρχουν εργασίες', emptyOther: 'Τίποτα εδώ', pHigh: 'υψηλή', pMed: 'μεσαία', pLow: 'χαμηλή' },
+            tr: { headline: 'Önemli olanı\nyap.', tagline: 'Odak · Öncelik · Uygulama', total: 'Toplam', open: 'Açık', done: 'Tamam', placeholder: 'Görev ekle...', med: 'Orta', high: 'Yüksek', low: 'Düşük', add: '+ Ekle', fAll: 'Hepsi', fOpen: 'Açık', fDone: 'Tamam', fHigh: '🔴 Yüksek', fMedium: '🟡 Orta', fLow: '🟢 Düşük', clear: 'Tamamlananları sil', settings: 'Ayarlar', langSection: 'Dil', emptyAll: 'Görev yok — bir tane ekle', emptyOther: 'Burada hiçbir şey yok', pHigh: 'yüksek', pMed: 'orta', pLow: 'düşük' },
+            cs: { headline: 'Dělej to, na\nčem záleží.', tagline: 'Soustředění · Priority · Akce', total: 'Celkem', open: 'Otevřené', done: 'Hotovo', placeholder: 'Přidat úkol...', med: 'Střed', high: 'Vysoká', low: 'Nízká', add: '+ Přidat', fAll: 'Vše', fOpen: 'Otevřené', fDone: 'Hotové', fHigh: '🔴 Vysoká', fMedium: '🟡 Střední', fLow: '🟢 Nízká', clear: 'Vymazat dokončené', settings: 'Nastavení', langSection: 'Jazyk', emptyAll: 'Žádné úkoly — přidejte jeden', emptyOther: 'Nic zde', pHigh: 'vysoká', pMed: 'střední', pLow: 'nízká' },
+            ro: { headline: 'Fă ceea ce\ncontează.', tagline: 'Focus · Prioritizare · Execuție', total: 'Total', open: 'Deschise', done: 'Gata', placeholder: 'Adaugă o sarcină...', med: 'Med', high: 'Înaltă', low: 'Scăzută', add: '+ Adaugă', fAll: 'Toate', fOpen: 'Deschise', fDone: 'Gata', fHigh: '🔴 Înaltă', fMedium: '🟡 Medie', fLow: '🟢 Scăzută', clear: 'Șterge finalizate', settings: 'Setări', langSection: 'Limbă', emptyAll: 'Nicio sarcină — adaugă una', emptyOther: 'Nimic aici', pHigh: 'înaltă', pMed: 'medie', pLow: 'scăzută' },
+            hu: { headline: 'Tedd, ami\nszámít.', tagline: 'Fókusz · Prioritás · Végrehajtás', total: 'Összes', open: 'Nyitott', done: 'Kész', placeholder: 'Feladat hozzáadása...', med: 'Közepes', high: 'Magas', low: 'Alacsony', add: '+ Hozzáad', fAll: 'Mind', fOpen: 'Nyitott', fDone: 'Kész', fHigh: '🔴 Magas', fMedium: '🟡 Közepes', fLow: '🟢 Alacsony', clear: 'Kész törlése', settings: 'Beállítások', langSection: 'Nyelv', emptyAll: 'Nincsenek feladatok — adj hozzá egyet', emptyOther: 'Semmi itt', pHigh: 'magas', pMed: 'közepes', pLow: 'alacsony' },
+            bg: { headline: 'Прави това, което\nима значение.', tagline: 'Фокус · Приоритет · Действие', total: 'Общо', open: 'Отворени', done: 'Готово', placeholder: 'Добави задача...', med: 'Средно', high: 'Висок', low: 'Нисък', add: '+ Добави', fAll: 'Всички', fOpen: 'Отворени', fDone: 'Готово', fHigh: '🔴 Висок', fMedium: '🟡 Среден', fLow: '🟢 Нисък', clear: 'Изчисти готовите', settings: 'Настройки', langSection: 'Език', emptyAll: 'Няма задачи — добавете една', emptyOther: 'Нищо тук', pHigh: 'висок', pMed: 'среден', pLow: 'нисък' },
+            hr: { headline: 'Radi ono što\nje važno.', tagline: 'Fokus · Prioriteti · Akcija', total: 'Ukupno', open: 'Otvoreni', done: 'Gotovo', placeholder: 'Dodaj zadatak...', med: 'Srednja', high: 'Visoka', low: 'Niska', add: '+ Dodaj', fAll: 'Svi', fOpen: 'Otvoreni', fDone: 'Gotovi', fHigh: '🔴 Visoka', fMedium: '🟡 Srednja', fLow: '🟢 Niska', clear: 'Obriši završene', settings: 'Postavke', langSection: 'Jezik', emptyAll: 'Nema zadataka — dodajte jedan', emptyOther: 'Ništa ovdje', pHigh: 'visoka', pMed: 'srednja', pLow: 'niska' },
+            sk: { headline: 'Rob to, na\nčom záleží.', tagline: 'Sústredenie · Priority · Akcia', total: 'Celkom', open: 'Otvorené', done: 'Hotovo', placeholder: 'Pridať úlohu...', med: 'Stred', high: 'Vysoká', low: 'Nízka', add: '+ Pridať', fAll: 'Všetky', fOpen: 'Otvorené', fDone: 'Hotové', fHigh: '🔴 Vysoká', fMedium: '🟡 Stredná', fLow: '🟢 Nízka', clear: 'Vymazať dokončené', settings: 'Nastavenia', langSection: 'Jazyk', emptyAll: 'Žiadne úlohy — pridajte jednu', emptyOther: 'Nič tu', pHigh: 'vysoká', pMed: 'stredná', pLow: 'nízka' },
+            lt: { headline: 'Daryk tai, kas\nsvarbu.', tagline: 'Dėmesys · Prioritetai · Veiksmas', total: 'Viso', open: 'Atidaryti', done: 'Atlikta', placeholder: 'Pridėti užduotį...', med: 'Vid', high: 'Aukštas', low: 'Žemas', add: '+ Pridėti', fAll: 'Visi', fOpen: 'Atidaryti', fDone: 'Atlikti', fHigh: '🔴 Aukštas', fMedium: '🟡 Vidutinis', fLow: '🟢 Žemas', clear: 'Išvalyti atliktus', settings: 'Nustatymai', langSection: 'Kalba', emptyAll: 'Nėra užduočių — pridėkite vieną', emptyOther: 'Čia nieko nėra', pHigh: 'aukštas', pMed: 'vidutinis', pLow: 'žemas' },
+            lv: { headline: 'Dari to, kas\nnozīmē.', tagline: 'Fokuss · Prioritātes · Darbība', total: 'Kopā', open: 'Atvērti', done: 'Gatavs', placeholder: 'Pievienot uzdevumu...', med: 'Vid', high: 'Augsts', low: 'Zems', add: '+ Pievienot', fAll: 'Visi', fOpen: 'Atvērti', fDone: 'Gatavi', fHigh: '🔴 Augsts', fMedium: '🟡 Vidējs', fLow: '🟢 Zems', clear: 'Dzēst paveiktos', settings: 'Iestatījumi', langSection: 'Valoda', emptyAll: 'Nav uzdevumu — pievienojiet vienu', emptyOther: 'Šeit nekā nav', pHigh: 'augsts', pMed: 'vidējs', pLow: 'zems' },
+            et: { headline: 'Tee seda, mis\nloeb.', tagline: 'Fookus · Prioriteedid · Tegevus', total: 'Kokku', open: 'Avatud', done: 'Tehtud', placeholder: 'Lisa ülesanne...', med: 'Kesk', high: 'Kõrge', low: 'Madal', add: '+ Lisa', fAll: 'Kõik', fOpen: 'Avatud', fDone: 'Tehtud', fHigh: '🔴 Kõrge', fMedium: '🟡 Keskmine', fLow: '🟢 Madal', clear: 'Eemalda tehtud', settings: 'Seaded', langSection: 'Keel', emptyAll: 'Ülesandeid pole — lisa üks', emptyOther: 'Siin pole midagi', pHigh: 'kõrge', pMed: 'keskmine', pLow: 'madal' },
+        };
+
+        // ── STATE ─────────────────────────────────────────────────────────────────────
+        let tasks = JSON.parse(localStorage.getItem('taskr_tasks') || '[]');
+        let filter = 'all';
+        let langCode = localStorage.getItem('taskr_lang') || 'en';
+
+        function tr(k) { return (T[langCode] || T.en)[k] || T.en[k] || k; }
+        function save() { localStorage.setItem('taskr_tasks', JSON.stringify(tasks)); }
+
+        // ── APPLY LANGUAGE ────────────────────────────────────────────────────────────
+        function applyLang(code) {
+            langCode = code;
+            localStorage.setItem('taskr_lang', code);
+            const lang = LANGS.find(l => l.code === code) || LANGS[0];
+            document.documentElement.lang = code;
+            document.documentElement.dir = lang.dir;
+
+            const lines = tr('headline').split('\n');
+            document.getElementById('h1-headline').innerHTML = lines.join('<br>');
+            document.getElementById('tagline-text').textContent = tr('tagline');
+            document.getElementById('lbl-total').textContent = tr('total');
+            document.getElementById('lbl-open').textContent = tr('open');
+            document.getElementById('lbl-done').textContent = tr('done');
+            document.getElementById('task-input').placeholder = tr('placeholder');
+            document.getElementById('opt-med').textContent = tr('med');
+            document.getElementById('opt-high').textContent = tr('high');
+            document.getElementById('opt-low').textContent = tr('low');
+            document.getElementById('btn-add').textContent = tr('add');
+            document.getElementById('f-all').textContent = tr('fAll');
+            document.getElementById('f-open').textContent = tr('fOpen');
+            document.getElementById('f-done').textContent = tr('fDone');
+            document.getElementById('f-high').textContent = tr('fHigh');
+            document.getElementById('f-medium').textContent = tr('fMedium');
+            document.getElementById('f-low').textContent = tr('fLow');
+            document.getElementById('btn-clear').textContent = tr('clear');
+            document.getElementById('settings-title').textContent = tr('settings');
+            document.getElementById('lbl-lang-section').textContent = tr('langSection');
+
+            document.querySelectorAll('.lang-btn').forEach(b =>
+                b.classList.toggle('active', b.dataset.code === code)
+            );
+            render();
+        }
+
+        // ── SETTINGS MODAL ────────────────────────────────────────────────────────────
+        function buildLangGrid() {
+            document.getElementById('lang-grid').innerHTML = LANGS.map(l => `
+    <button class="lang-btn ${l.code === langCode ? 'active' : ''}" data-code="${l.code}" onclick="applyLang('${l.code}')">
+      <span class="flag">${l.flag}</span>
+      <span class="lang-name">
+        <span class="lang-native">${l.native}</span>
+        <span class="lang-en">${l.en}</span>
+      </span>
+    </button>
+  `).join('');
+        }
+
+        function openSettings() { buildLangGrid(); document.getElementById('settings-overlay').classList.add('open'); }
+        function closeSettings() { document.getElementById('settings-overlay').classList.remove('open'); }
+        function handleOverlayClick(e) { if (e.target === e.currentTarget) closeSettings(); }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
+
+        // ── TASKS ─────────────────────────────────────────────────────────────────────
+        function addTask() {
+            const input = document.getElementById('task-input');
+            const text = input.value.trim();
+            if (!text) { input.focus(); return; }
+            const priority = document.getElementById('priority-select').value;
+            tasks.unshift({
+                id: Date.now(), text, priority, done: false,
+                created: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })
+            });
+            save(); render();
+            input.value = ''; input.focus();
+        }
+
+        function toggleDone(id) {
+            const tk = tasks.find(t => t.id === id);
+            if (tk) { tk.done = !tk.done; save(); render(); }
+        }
+
+        function deleteTask(id) {
+            const el = document.querySelector(`[data-id="${id}"]`);
+            if (!el) return;
+            el.classList.add('removing');
+            el.addEventListener('animationend', () => { tasks = tasks.filter(t => t.id !== id); save(); render(); }, { once: true });
+        }
+
+        function setFilter(f, btn) {
+            filter = f;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        }
+
+        function clearDone() { tasks = tasks.filter(tk => !tk.done); save(); render(); }
+
+        function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+        function pLabel(p) { return p === 'high' ? tr('pHigh') : p === 'medium' ? tr('pMed') : tr('pLow'); }
+
+        function render() {
+            const list = document.getElementById('task-list');
+            let vis = tasks;
+            if (filter === 'open') vis = tasks.filter(tk => !tk.done);
+            if (filter === 'done') vis = tasks.filter(tk => tk.done);
+            if (filter === 'high') vis = tasks.filter(tk => tk.priority === 'high');
+            if (filter === 'medium') vis = tasks.filter(tk => tk.priority === 'medium');
+            if (filter === 'low') vis = tasks.filter(tk => tk.priority === 'low');
+
+            document.getElementById('stat-total').textContent = tasks.length;
+            document.getElementById('stat-open').textContent = tasks.filter(tk => !tk.done).length;
+            document.getElementById('stat-done').textContent = tasks.filter(tk => tk.done).length;
+
+            if (!vis.length) {
+                list.innerHTML = `<div class="empty"><div class="empty-icon">✦</div><p>${filter === 'all' ? tr('emptyAll') : tr('emptyOther')}</p></div>`;
+                return;
+            }
+
+            list.innerHTML = vis.map(tk => `
+    <div class="task-item ${tk.done ? 'done' : ''}" data-id="${tk.id}" data-priority="${tk.priority}">
+      <div class="check-btn ${tk.done ? 'checked' : ''}" onclick="toggleDone(${tk.id})"></div>
+      <div class="task-content">
+        <div class="task-text">${escHtml(tk.text)}</div>
+        <div class="task-meta">
+          <span class="priority-badge ${tk.priority}">${pLabel(tk.priority)}</span>
+          <span class="task-date">${tk.created}</span>
+        </div>
+      </div>
+      <button class="del-btn" onclick="deleteTask(${tk.id})">✕</button>
+    </div>
+  `).join('');
+        }
+
+        document.getElementById('task-input').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
+
+        // Init
+        applyLang(langCode);
+    </script>
+</body>
+
+</html>
