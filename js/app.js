@@ -240,7 +240,7 @@
             Object.entries(v).forEach(([k, val]) => root.style.setProperty(k, val));
             appliedKeys = Object.keys(v);
         }
-        buildThemeGrid(); updateFavBtn();
+        buildThemeGrid();
     }
 
     function setThemeTab(k) { themeTab = k; buildThemeGrid(); }
@@ -249,23 +249,7 @@
         if (e) e.stopPropagation();
         favs = isFav(id) ? favs.filter(x => x !== id) : [...favs, id];
         localStorage.setItem('tk4_favs', JSON.stringify(favs));
-        buildThemeGrid(); updateFavBtn();
-    }
-
-    // Header star: jump to the next favorite theme (opens the favorites tab if none yet)
-    function cycleFav() {
-        const list = favs.filter(id => THEMES.some(t => t.id === id));
-        if (!list.length) { themeTab = 'fav'; buildThemeGrid(); openDrawer(); return; }
-        setTheme(list[(list.indexOf(theme) + 1) % list.length]);
-    }
-
-    function updateFavBtn() {
-        const b = document.getElementById('fav-btn');
-        if (!b) return;
-        const f = isFav(theme);
-        b.textContent = f ? '★' : '☆';
-        b.classList.toggle('on', f);
-        b.title = tr('favCycle');
+        buildThemeGrid();
     }
 
     function buildThemeGrid() {
@@ -379,7 +363,7 @@
         document.getElementById('d-sub-lbl').childNodes[0].textContent = tr('subTitle') + ' ';
         document.getElementById('sub-input').placeholder = tr('subAddPh');
         document.getElementById('sub-add-btn').textContent = tr('subAdd');
-        buildThemeGrid(); updateFavBtn();
+        buildThemeGrid();
         buildSubjPop(); renderSubjList(); updateSubjBtn();
         document.getElementById('time-lbl').textContent = tr('timeLbl');
         document.getElementById('time-chk-lbl').textContent = timeOn ? tr('timeOn') : tr('timeOpt');
