@@ -21,7 +21,7 @@ Taskr is a lightweight, responsive task manager for focusing on what matters. Ad
 
 Taskr is a static website with no build step or package installation required.
 
-The app is organized into `index.html`, `css/style.css`, and `js/app.js`.
+The app is organized into `index.html`, `css/style.css`, and `js/app.js`. The standalone `todo.html` page keeps its styles in `css/todo/` and its app and translations in `js/todo/`.
 
 1. Clone or download this repository.
 2. Open `index.html` in a browser.
