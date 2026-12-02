@@ -1182,7 +1182,7 @@ body::before {
     top: 0;
     right: 0;
     bottom: 0;
-    width: min(420px, 92vw);
+    width: min(520px, 94vw);
     background: var(--bg2);
     border-left: 1px solid var(--border);
     padding: 36px 28px;
