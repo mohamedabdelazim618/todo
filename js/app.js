@@ -31,8 +31,8 @@
     ];
 
     const TX = {
-        en: { hl: 'Do What\n*Matters.*', tg: 'Focus · Prioritize · Execute', tot: 'Total', opn: 'Open', dn: 'Done', ph: 'What needs doing today?', med: 'Medium', hi: 'High', lo: 'Low', add: '+ Add', fAll: 'All', fOpn: 'Open', fDn: 'Done', fHi: '● High', fMed: '● Medium', fLo: '● Low', clr: 'Clear completed', set: 'Settings', thm: 'Theme', lng: 'Language', drk: 'Dark', lgt: 'Light', eAll: 'Nothing yet — add a task above', eOth: 'Nothing here', pH: 'High', pM: 'Medium', pL: 'Low', dtBtn: 'Date & Time', confirm: 'Confirm', timeLbl: 'Time', timeOpt: 'Optional', timeOn: 'Enabled', calClear: '✕ Clear date & time', overdue: 'Overdue', today: 'Today', upcoming: 'Due', hr: 'Hour', mn: 'Min', subject: 'Subject', subNone: 'No subject', subAll: 'All subjects', subTitle: 'Subjects', subAddPh: 'New subject name…', subAdd: 'Add', subDel: 'Delete subject', subDelConfirm: 'Delete this subject? Your tasks will stay, but lose their subject tag.', thAll: 'All', thFav: 'Favorites', thDark: 'Dark', thLight: 'Light', favAdd: 'Add to favorites', favRem: 'Remove from favorites', favNone: 'No favorites yet — tap ☆ on any theme', favCycle: 'Next favorite theme', sub_math: 'Math', sub_arabic: 'Arabic', sub_english: 'English', sub_physics: 'Physics', sub_chemistry: 'Chemistry', sub_biology: 'Biology', sub_computer: 'Computer', sub_islamic: 'Islamic Education', sub_social: 'Social Studies' },
-        ar: { hl: 'أنجز\n*ما يهمّك.*', tg: 'ركّز · رتّب · نفّذ', tot: 'الكل', opn: 'قيد التنفيذ', dn: 'منجزة', ph: 'ماذا تحتاج أن تفعل؟', med: 'متوسط', hi: 'عالية', lo: 'منخفضة', add: '+ أضف', fAll: 'الكل', fOpn: 'قيد التنفيذ', fDn: 'منجزة', fHi: '● عالية', fMed: '● متوسطة', fLo: '● منخفضة', clr: 'مسح المنجزة', set: 'الإعدادات', thm: 'المظهر', lng: 'اللغة', drk: 'داكن', lgt: 'فاتح', eAll: 'لا مهام — أضف مهمة', eOth: 'لا شيء هنا', pH: 'عالية', pM: 'متوسطة', pL: 'منخفضة', dtBtn: 'التاريخ والوقت', confirm: 'تأكيد', timeLbl: 'الوقت', timeOpt: 'اختياري', timeOn: 'مفعّل', calClear: '✕ مسح التاريخ', overdue: 'متأخرة', today: 'اليوم', upcoming: 'موعد', hr: 'ساعة', mn: 'دقيقة', subject: 'المادة', subNone: 'بدون مادة', subAll: 'كل المواد', subTitle: 'المواد الدراسية', subAddPh: 'اسم مادة جديدة…', subAdd: 'إضافة', subDel: 'حذف المادة', subDelConfirm: 'حذف هذه المادة؟ ستبقى المهام لكن بدون وسم المادة.', thAll: 'الكل', thFav: 'المفضلة', thDark: 'داكن', thLight: 'فاتح', favAdd: 'أضف إلى المفضلة', favRem: 'أزل من المفضلة', favNone: 'لا توجد ثيمات مفضلة — اضغط ☆ على أي ثيم', favCycle: 'الثيم المفضل التالي', sub_math: 'الرياضيات', sub_arabic: 'اللغة العربية', sub_english: 'اللغة الإنجليزية', sub_physics: 'الفيزياء', sub_chemistry: 'الكيمياء', sub_biology: 'الأحياء', sub_computer: 'الحاسوب', sub_islamic: 'التربية الإسلامية', sub_social: 'الدراسات الاجتماعية' },
+        en: { hl: 'Do What\n*Matters.*', tg: 'Focus · Prioritize · Execute', tot: 'Total', opn: 'Open', dn: 'Done', ph: 'What needs doing today?', med: 'Medium', hi: 'High', lo: 'Low', add: '+ Add', fAll: 'All', fOpn: 'Open', fDn: 'Done', fHi: '● High', fMed: '● Medium', fLo: '● Low', clr: 'Clear completed', set: 'Settings', thm: 'Theme', lng: 'Language', drk: 'Dark', lgt: 'Light', eAll: 'Nothing yet — add a task above', eOth: 'Nothing here', pH: 'High', pM: 'Medium', pL: 'Low', dtBtn: 'Date & Time', confirm: 'Confirm', timeLbl: 'Time', timeOpt: 'Optional', timeOn: 'Enabled', calClear: '✕ Clear date & time', overdue: 'Overdue', today: 'Today', upcoming: 'Due', hr: 'Hour', mn: 'Min', subject: 'Subject', subNone: 'No subject', subAll: 'All subjects', subTitle: 'Subjects', subAddPh: 'New subject name…', subAdd: 'Add', subDel: 'Delete subject', subDelConfirm: 'Delete this subject? Your tasks will stay, but lose their subject tag.', thAll: 'All', thFav: 'Favorites', thDark: 'Dark', thLight: 'Light', favAdd: 'Add to favorites', favRem: 'Remove from favorites', favNone: 'No favorites yet — tap ☆ on any theme', favCycle: 'Next favorite theme', sub_math: 'Math', sub_arabic: 'Arabic', sub_english: 'English', sub_physics: 'Physics', sub_chemistry: 'Chemistry', sub_biology: 'Biology', sub_computer: 'Computer', sub_islamic: 'Islamic Education', sub_social: 'Social Studies', thDefault: 'App default' },
+        ar: { hl: 'أنجز\n*ما يهمّك.*', tg: 'ركّز · رتّب · نفّذ', tot: 'الكل', opn: 'قيد التنفيذ', dn: 'منجزة', ph: 'ماذا تحتاج أن تفعل؟', med: 'متوسط', hi: 'عالية', lo: 'منخفضة', add: '+ أضف', fAll: 'الكل', fOpn: 'قيد التنفيذ', fDn: 'منجزة', fHi: '● عالية', fMed: '● متوسطة', fLo: '● منخفضة', clr: 'مسح المنجزة', set: 'الإعدادات', thm: 'المظهر', lng: 'اللغة', drk: 'داكن', lgt: 'فاتح', eAll: 'لا مهام — أضف مهمة', eOth: 'لا شيء هنا', pH: 'عالية', pM: 'متوسطة', pL: 'منخفضة', dtBtn: 'التاريخ والوقت', confirm: 'تأكيد', timeLbl: 'الوقت', timeOpt: 'اختياري', timeOn: 'مفعّل', calClear: '✕ مسح التاريخ', overdue: 'متأخرة', today: 'اليوم', upcoming: 'موعد', hr: 'ساعة', mn: 'دقيقة', subject: 'المادة', subNone: 'بدون مادة', subAll: 'كل المواد', subTitle: 'المواد الدراسية', subAddPh: 'اسم مادة جديدة…', subAdd: 'إضافة', subDel: 'حذف المادة', subDelConfirm: 'حذف هذه المادة؟ ستبقى المهام لكن بدون وسم المادة.', thAll: 'الكل', thFav: 'المفضلة', thDark: 'داكن', thLight: 'فاتح', favAdd: 'أضف إلى المفضلة', favRem: 'أزل من المفضلة', favNone: 'لا توجد ثيمات مفضلة — اضغط ☆ على أي ثيم', favCycle: 'الثيم المفضل التالي', sub_math: 'الرياضيات', sub_arabic: 'اللغة العربية', sub_english: 'اللغة الإنجليزية', sub_physics: 'الفيزياء', sub_chemistry: 'الكيمياء', sub_biology: 'الأحياء', sub_computer: 'الحاسوب', sub_islamic: 'التربية الإسلامية', sub_social: 'الدراسات الاجتماعية', thDefault: 'الافتراضي' },
         fr: { hl: 'Faites ce\n*qui compte.*', tg: 'Focus · Prioriser · Exécuter', tot: 'Total', opn: 'En cours', dn: 'Terminé', ph: 'Que faut-il faire ?', med: 'Moyenne', hi: 'Haute', lo: 'Basse', add: '+ Ajouter', fAll: 'Tout', fOpn: 'En cours', fDn: 'Terminé', fHi: '● Haute', fMed: '● Moyenne', fLo: '● Basse', clr: 'Supprimer terminées', set: 'Paramètres', thm: 'Thème', lng: 'Langue', drk: 'Sombre', lgt: 'Clair', eAll: 'Aucune tâche', eOth: 'Rien ici', pH: 'Haute', pM: 'Moyenne', pL: 'Basse', dtBtn: 'Date & Heure', confirm: 'Confirmer', timeLbl: 'Heure', timeOpt: 'Optionnel', timeOn: 'Activé', calClear: '✕ Effacer', overdue: 'En retard', today: "Aujourd'hui", upcoming: 'Échéance', hr: 'Heure', mn: 'Min' },
         es: { hl: 'Haz lo\n*que importa.*', tg: 'Enfoca · Prioriza · Ejecuta', tot: 'Total', opn: 'Pendiente', dn: 'Hecho', ph: '¿Qué hay que hacer hoy?', med: 'Media', hi: 'Alta', lo: 'Baja', add: '+ Añadir', fAll: 'Todo', fOpn: 'Pendiente', fDn: 'Hecho', fHi: '● Alta', fMed: '● Media', fLo: '● Baja', clr: 'Limpiar completadas', set: 'Ajustes', thm: 'Tema', lng: 'Idioma', drk: 'Oscuro', lgt: 'Claro', eAll: 'Sin tareas aún', eOth: 'Nada aquí', pH: 'Alta', pM: 'Media', pL: 'Baja', dtBtn: 'Fecha & Hora', confirm: 'Confirmar', timeLbl: 'Hora', timeOpt: 'Opcional', timeOn: 'Activo', calClear: '✕ Borrar fecha', overdue: 'Vencida', today: 'Hoy', upcoming: 'Vence', hr: 'Hora', mn: 'Min' },
         de: { hl: 'Tu was\n*wichtig ist.*', tg: 'Fokus · Priorisieren · Ausführen', tot: 'Gesamt', opn: 'Offen', dn: 'Erledigt', ph: 'Was muss heute erledigt werden?', med: 'Mittel', hi: 'Hoch', lo: 'Niedrig', add: '+ Hinzu', fAll: 'Alle', fOpn: 'Offen', fDn: 'Erledigt', fHi: '● Hoch', fMed: '● Mittel', fLo: '● Niedrig', clr: 'Erledigte löschen', set: 'Einstellungen', thm: 'Thema', lng: 'Sprache', drk: 'Dunkel', lgt: 'Hell', eAll: 'Keine Aufgaben', eOth: 'Nichts hier', pH: 'Hoch', pM: 'Mittel', pL: 'Niedrig', dtBtn: 'Datum & Zeit', confirm: 'Bestätigen', timeLbl: 'Uhrzeit', timeOpt: 'Optional', timeOn: 'Aktiv', calClear: '✕ Datum löschen', overdue: 'Überfällig', today: 'Heute', upcoming: 'Fällig', hr: 'Stunde', mn: 'Min' },
@@ -178,23 +178,45 @@
     // ══════════════════════════════════════════════
     //  THEME
     // ══════════════════════════════════════════════
-    // Palettes: c = [background, card, accent, text]. Everything else is derived below.
+    // Palettes are real Color Hunt palettes (colorhunt.co). p = the 4 hex codes in Color Hunt's order (the palette
+    // page is colorhunt.co/palette/<the 4 codes joined>), cat = the Color Hunt category it is listed under.
+    // r = which palette color plays each role: [background, card, accent, text]. A role is a palette index, or a
+    // shade built from the palette's own colors: ['mix', i, j, t] blends p[i] toward p[j]; ['shade', i, t] darkens p[i].
+    // a2 = optional palette index used as the lighter accent (hover). 'dark' and 'light' are the app's original themes.
     const THEMES = [
         { id: 'dark', builtin: true, m: 'dark', c: ['#0a0a0a', '#1e1e1e', '#d4a843', '#f2efe8'] },
-        { id: 'ocean', n: 'Deep Ocean', na: 'أعماق المحيط', m: 'dark', c: ['#0b1622', '#132338', '#4fb3d9', '#e6f1f8'] },
-        { id: 'forest', n: 'Forest Night', na: 'ليل الغابة', m: 'dark', c: ['#0c1511', '#14231c', '#b5d65a', '#e8f3ec'] },
-        { id: 'rose', n: 'Rose Dusk', na: 'وردي الغسق', m: 'dark', c: ['#1a0f14', '#2a1820', '#f4829c', '#fbeaee'] },
-        { id: 'violet', n: 'Violet Haze', na: 'ضباب بنفسجي', m: 'dark', c: ['#130f1f', '#1f1833', '#a78bfa', '#efeafc'] },
-        { id: 'mocha', n: 'Mocha', na: 'موكا', m: 'dark', c: ['#17110d', '#251b15', '#d99a6c', '#f5ebe2'] },
-        { id: 'teal', n: 'Teal Night', na: 'ليل فيروزي', m: 'dark', c: ['#0a1718', '#112527', '#2dd4bf', '#e0f5f3'] },
-        { id: 'nord', n: 'Nord Frost', na: 'صقيع نوردي', m: 'dark', c: ['#1b1f2a', '#252b3a', '#88c0d0', '#eceff4'] },
+        { id: 'coalteal', n: 'Coal Teal', na: 'فحم وفيروزي', cat: 'Popular', m: 'dark', p: '222831 393E46 00ADB5 EEEEEE', r: [0, 1, 2, 3] },
+        { id: 'coalsand', n: 'Coal & Sand', na: 'فحم ورمل', cat: 'Dark', m: 'dark', p: '222831 393E46 948979 DFD0B8', r: [0, 1, 2, 3] },
+        { id: 'navykhaki', n: 'Deep Navy Khaki', na: 'كحلي وكاكي', cat: 'Dark', m: 'dark', p: '021526 03346E 6EACDA E2E2B6', r: [0, 1, 2, 3] },
+        { id: 'forestnoir', n: 'Forest Noir', na: 'غابة داكنة', cat: 'Dark', m: 'dark', p: '181C14 3C3D37 697565 ECDFCC', r: [0, ['mix', 0, 1, 0.5], 2, 3] },
+        { id: 'deepteal', n: 'Deep Teal Night', na: 'ليل فيروزي', cat: 'Trending', m: 'dark', p: '131B2B 2F4A63 5B91A3 CFEAE0', r: [0, ['mix', 0, 1, 0.7], 2, 3] },
+        { id: 'oceanblue', n: 'Ocean Blue', na: 'أزرق المحيط', cat: 'Trending', m: 'dark', p: '1B365D 005A9C 60C1E5 A0E0EF', r: [0, 1, 2, 3] },
+        { id: 'mintsaber', n: 'Mint Saber', na: 'نعناع نيون', cat: 'Neon', m: 'dark', p: '211951 836FFF 15F5BA F0F3FF', r: [0, ['mix', 0, 1, 0.28], 2, 3], a2: 1 },
+        { id: 'espresso', n: 'Espresso', na: 'إسبريسو', cat: 'Vintage', m: 'dark', p: 'FFF8F0 C08552 8C5A3C 4B2E2B', r: [3, ['mix', 3, 2, 0.3], 1, 0], a2: 2 },
+        { id: 'orangeslate', n: 'Orange Slate', na: 'برتقالي وأردوازي', cat: 'Retro', m: 'dark', p: 'FE7743 273F4F 447D9B D7D7D7', r: [1, ['mix', 1, 2, 0.3], 0, 3] },
+        { id: 'olivevintage', n: 'Olive Vintage', na: 'زيتوني قديم', cat: 'Vintage', m: 'dark', p: '41431B AEB784 E3DBBB F8F3E1', r: [0, ['mix', 0, 1, 0.2], 1, 3] },
+        { id: 'navymustard', n: 'Navy & Mustard', na: 'كحلي وخردل', cat: 'Vintage', m: 'dark', p: '1A3263 547792 FAB95B E8E2DB', r: [0, ['mix', 0, 1, 0.35], 2, 3] },
         { id: 'light', builtin: true, m: 'light', c: ['#f4efe5', '#ffffff', '#8a5c0e', '#18140d'] },
-        { id: 'mint', n: 'Fresh Mint', na: 'نعناع', m: 'light', c: ['#e8f6f3', '#ffffff', '#0f8f8a', '#10262a'] },
-        { id: 'sky', n: 'Clear Sky', na: 'سماء صافية', m: 'light', c: ['#e8f2fb', '#ffffff', '#2a6fd6', '#0f2038'] },
-        { id: 'lavender', n: 'Lavender', na: 'لافندر', m: 'light', c: ['#f1ecfb', '#ffffff', '#7048e8', '#20143d'] },
-        { id: 'blush', n: 'Blush', na: 'وردي فاتح', m: 'light', c: ['#fbeff1', '#ffffff', '#c2255c', '#2c0f1a'] },
-        { id: 'paper', n: 'Study Paper', na: 'ورق الدراسة', m: 'light', c: ['#f6f3ea', '#fffdf7', '#3b6e8f', '#1e1e1e'] },
+        { id: 'blueprint', n: 'Blueprint Navy', na: 'أزرق هندسي', cat: 'Popular', m: 'light', p: 'F9F7F7 DBE2EF 3F72AF 112D4E', r: [1, 0, 2, 3] },
+        { id: 'tealfrost', n: 'Teal Frost', na: 'صقيع فيروزي', cat: 'Trending', m: 'light', p: '071B2B 167D8D B9E4E8 EEEEEE', r: [2, 3, 1, 0] },
+        { id: 'warmsand', n: 'Warm Sand', na: 'رمل دافئ', cat: 'Popular', m: 'light', p: 'AD8B73 CEAB93 E3CAA5 FFFBE9', r: [2, 3, ['shade', 0, 0.25], ['shade', 0, 0.62]], a2: 1 },
+        { id: 'lavtwilight', n: 'Lavender Twilight', na: 'غسق لافندر', cat: 'Popular', m: 'light', p: 'F4EEFF DCD6F7 A6B1E1 424874', r: [1, 0, 3, ['shade', 3, 0.45]], a2: 2 },
+        { id: 'rosemaroon', n: 'Rose & Maroon', na: 'وردي وعنابي', cat: 'Warm', m: 'light', p: 'FCF5EE FFC4C4 EE6983 850E35', r: [1, 0, 3, ['shade', 3, 0.5]], a2: 2 },
+        { id: 'khaki', n: 'Khaki Parchment', na: 'رق كاكي', cat: 'Vintage', m: 'light', p: '8A7650 8E977D ECE7D1 DBCEA5', r: [3, 2, ['shade', 0, 0.1], ['shade', 0, 0.6]], a2: 1 },
+        { id: 'matcha', n: 'Matcha & Moss', na: 'ماتشا وطحلب', cat: 'Pastel', m: 'light', p: 'F1F3E0 D2DCB6 A1BC98 778873', r: [1, 0, ['shade', 3, 0.12], ['shade', 3, 0.62]], a2: 2 },
     ];
+
+    THEMES.forEach(t => {
+        if (t.builtin) return;
+        t.p = t.p.split(' ').map(h => '#' + h);
+        const role = x => typeof x === 'number' ? t.p[x] : x[0] === 'mix' ? mix(t.p[x[1]], t.p[x[2]], x[3]) : mix(t.p[x[1]], '#000000', x[2]);
+        t.c = t.r.map(role);
+        t.acc2 = t.a2 !== undefined ? t.p[t.a2] : null;
+        t.code = t.p.map(h => h.slice(1).toLowerCase()).join('');
+    });
+    favs = favs.filter(id => THEMES.some(t => t.id === id));  // drop favorites of themes that no longer exist
+    const CAT_AR = { Popular: 'الأكثر شعبية', Dark: 'داكن', Neon: 'نيون', Retro: 'ريترو', Vintage: 'فينتج', Warm: 'دافئ', Pastel: 'باستيل', Trending: 'رائج' };
+    function catName(t) { return lang === 'ar' ? CAT_AR[t.cat] || t.cat : t.cat; }
 
     function hex2rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
     function rgb2hex(a) { return '#' + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join(''); }
@@ -212,7 +234,7 @@
             '--border': mix(card, txt, dark ? 0.14 : 0.12),
             '--border2': mix(card, txt, dark ? 0.28 : 0.25),
             '--accent': acc,
-            '--accent2': mix(acc, '#ffffff', 0.18),
+            '--accent2': t.acc2 || mix(acc, '#ffffff', 0.18),
             '--accent-dim': rgba(acc, dark ? 0.12 : 0.09),
             '--accent-dim2': rgba(acc, dark ? 0.2 : 0.16),
             '--cal-today': rgba(acc, dark ? 0.18 : 0.14),
@@ -222,7 +244,7 @@
             '--pop-bg': card,
             '--shadow': dark ? '0 24px 64px rgba(0, 0, 0, 0.7)' : '0 24px 64px rgba(0, 0, 0, 0.14)',
             '--grain': dark ? '0.055' : '0.035',
-            '--on-accent': lum(acc) > 0.4 ? '#0a0a0a' : '#ffffff',
+            '--on-accent': lum(acc) > 0.179 ? '#0a0a0a' : '#ffffff',
         };
     }
 
@@ -267,6 +289,7 @@
   <div class="theme-prev tp" style="--pb:${t.c[0]};--pa:${t.c[2]};--pt:${t.c[3]};--pbd:${v['--border']}"></div>
   <div class="theme-row"><span class="theme-name">${themeName(t)}</span>
     <button class="fav-star${f ? ' on' : ''}" title="${tr(f ? 'favRem' : 'favAdd')}" onclick="toggleFav('${t.id}',event)">${f ? '★' : '☆'}</button></div>
+  ${t.builtin ? `<span class="theme-cat">${tr('thDefault')}</span>` : `<a class="theme-cat" href="https://colorhunt.co/palette/${t.code}" target="_blank" rel="noopener" title="Color Hunt" onclick="event.stopPropagation()">${catName(t)} ↗</a>`}
 </div>`;
         }).join('');
     }

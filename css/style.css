@@ -1438,6 +1438,24 @@ body::before {
     color: var(--accent);
 }
 
+.theme-cat {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: start;
+    text-decoration: none;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+a.theme-cat:hover {
+    color: var(--accent);
+}
+
 .theme-empty {
     grid-column: 1 / -1;
     color: var(--muted);

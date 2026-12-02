@@ -11,7 +11,7 @@ Taskr is a lightweight, responsive task manager for focusing on what matters. Ad
 - Set an optional due date and time, with visual indicators for overdue, due-today, and upcoming tasks.
 - Filter the list by status or priority, and clear completed tasks.
 - See total, open, and completed task counts.
-- Choose from 14 color themes (8 dark, 6 light), each with a live preview, and mark your favorites with a star. The star button in the header jumps to your next favorite theme.
+- Choose from 18 color themes, built from real [Color Hunt](https://colorhunt.co/) palettes across categories (Popular, Dark, Neon, Retro, Vintage, Warm, Pastel), each with a live preview and a link to its original palette, plus the app's two original themes (20 in total). Mark favorites with a star.
 - Tag each task with an optional **study subject** (Math, Arabic, English, Physics, Chemistry, Biology, Computer, Islamic Education, Social Studies), add your own subjects, and filter the list by subject.
 - Switch to a minimal **Focus mode** with light and dark themes, while keeping the same saved tasks.
 - Use the interface in 26 languages, including Arabic with right-to-left layout.
